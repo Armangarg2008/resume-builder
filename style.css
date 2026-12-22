@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  background: #f0f2f5;
+  color: #222;
+}
+
+.topbar {
+  background: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+.form-box, .resume {
+  background: white;
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+
+.form-box h3 {
+  margin: 12px 0 6px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #aaa;
+}
+
+.entry {
+  border: 1px solid #ddd;
+  padding: 8px;
+  margin-bottom: 8px;
+  background: #f9f9f9;
+}
+
+/* Resume Styling */
+
+.resume {
+  min-height: 900px;
+}
+
+.res-header {
+  border-bottom: 3px solid #2563eb;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.res-header h1 {
+  color: #2563eb;
+}
+
+.resume h3 {
+  color: #2563eb;
+  border-bottom: 1px solid #ccc;
+  margin: 12px 0 6px;
+}
+
+/* Layout 2: Two-column Sidebar */
+.layout2 .res-body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+}
+
+.layout2 .res-side {
+  background: #f4f6f8;
+  padding: 12px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 800px) {
+  .container, .layout2 .res-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Clean A4 PDF Print */
+@media print {
+  .topbar, .form-box {
+    display: none;
+  }
+  .container {
+    display: block;
+    padding: 0;
+  }
+  .resume {
+    border: none;
+  }
+}

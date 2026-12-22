@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h2>Resume Builder</h2>
+    <div class="controls">
+      <button onclick="switchTemplate()">Switch Layout</button>
+      <input type="color" id="colorPicker" value="#2563eb" oninput="changeColor()">
+      <select id="fontPicker" onchange="changeFont()">
+        <option value="sans-serif">Sans</option>
+        <option value="Georgia, serif">Serif</option>
+        <option value="monospace">Mono</option>
+      </select>
+      <button onclick="window.print()">Download PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left: Form -->
+    <section class="form-box">
+      <h3>Personal Details</h3>
+      <input id="name" placeholder="Full Name" oninput="update()">
+      <input id="role" placeholder="Role / Course" oninput="update()">
+      <input id="email" placeholder="Email" oninput="update()">
+      <input id="phone" placeholder="Phone" oninput="update()">
+      <input id="skills" placeholder="Skills (comma separated)" oninput="update()">
+
+      <h3>Education</h3>
+      <div id="eduInputs"></div>
+      <button onclick="addItem('edu')">+ Add Education</button>
+
+      <h3>Projects</h3>
+      <div id="projInputs"></div>
+      <button onclick="addItem('proj')">+ Add Project</button>
+
+      <h3>Experience</h3>
+      <div id="expInputs"></div>
+      <button onclick="addItem('exp')">+ Add Experience</button>
+
+      <br><br>
+      <button onclick="clearAll()">Clear Data</button>
+    </section>
+
+    <!-- Right: Live Preview -->
+    <section class="resume layout1" id="resume">
+      <div class="res-header">
+        <h1 id="outName">Your Name</h1>
+        <p id="outRole">Your Role</p>
+        <p id="outContact">Email | Phone</p>
+      </div>
+
+      <div class="res-body">
+        <div class="res-side">
+          <h3>Skills</h3>
+          <p id="outSkills">Your skills here</p>
+          <h3>Education</h3>
+          <div id="outEdu"></div>
+        </div>
+        <div class="res-main">
+          <h3>Projects</h3>
+          <div id="outProj"></div>
+          <h3>Experience</h3>
+          <div id="outExp"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
